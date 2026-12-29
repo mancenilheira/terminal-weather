@@ -1,0 +1,108 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <!-- Style definitions following svg-illustration skill guidelines -->
+  <defs>
+    <!-- Contact shadow for cloud -->
+    <clipPath id="cloudClip">
+      <rect x="0" y="0" width="1200" height="630" fill="white"/>
+    </clipPath>
+    
+    <!-- Gradients for depth -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a0a2e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0a0a1e;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Sun gradient -->
+    <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="0%" style="stop-color:#ffdd44;stop-opacity:0.8" />
+      <stop offset="40%" style="stop-color:#ffaa00;stop-opacity:0.6" />
+      <stop offset="100%" style="stop-color:#ff8800;stop-opacity:0.4" />
+    </radialGradient>
+    
+    <!-- Terminal panel gradient -->
+    <linearGradient id="terminalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d0d22;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0a0a15;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Text shadow filter alternative using offset -->
+    <offset id="textShadow" dx="2" dy="2" amplitude="1"/>
+  </defs>
+  
+  <!-- Background gradient -->
+  <rect width="1200" height="630" fill="url(#skyGrad)" />
+  
+  <!-- Ground/terrain line -->
+  <path d="M0 500 L1200 500 L1200 630 L0 630 Z" fill="#0f0d1a" />
+  
+  <!-- Main terminal container -->
+  <g id="terminalContainer" transform="translate(80, 300)">
+    <!-- Terminal body -->
+    <rect width="400" height="120" rx="12" ry="12" fill="url(#terminalGrad)" stroke="#1f2a44" stroke-width="1"/>
+    
+    <!-- Screen area -->
+    <rect x="15" y="10" width="370" height "80" rx="8" ry="8" fill="#1e1e2f" stroke="#00ff41" stroke-width="1"/>
+    
+    <!-- Prompt cursor -->
+    <text x="20" y="80" font-family="monospace" font-size="36" fill="#00ff41" font-weight="bold">>_</text>
+    
+    <!-- TERMINAL label -->
+    <text x="20" y="110" font-family="monospace" font-size="24" fill="#88aaff">TERMINAL</text>
+    
+    <!-- WEATHER label -->
+    <text x="20" y="140" font-family="monospace" font-size="24" fill="#88aaff">WEATHER</text>
+  </g>
+  
+  <!-- Weather scene elements -->
+  <g id="weatherScene" transform="translate(550, 100)">
+    <!-- Sun with gradient -->
+    <circle cx="40" cy="40" r="35" fill="url(#sunGrad)" />
+    <!-- Sun core -->
+    <circle cx="40" cy="40" r="15" fill="#fff8dc" />
+    
+    <!-- Cloud mass -->
+    <g id="cloud" fill="#e8d5a5">
+      <!-- Main cloud body - asymmetric, organic shape -->
+      <path d="M 0 0 C 40 0 80 30 80 50 C 80 80 40 100 0 100 C -40 100 -40 80 0 60 Z" />
+      <!-- Light spot -->
+      <circle cx="20" cy="30" r="8" fill="white" opacity="0.4" />
+    </g>
+    
+    <!-- Additional cloud detail -->
+    <g fill="#d5c286" opacity="0.7">
+      <path d="M 60 40 C 80 50 100 40 120 50 Q 140 40 140 60" />
+    </g>
+    
+    <!-- Ground hints -->
+    <g fill="#2a1f15">
+      <path d="M 0 50 Q 100 30 200 50 Q 300 70 400 50 Q 600 30 800 50 Q 1000 70 1200 50 L 1200 630 L 0 630 Z" />
+    </g>
+  </g>
+  
+  <!-- Illustration focal point indicator -->
+  <g id="focalPoint" transform="translate(1050, 550)">
+    <circle cx="0" cy="0" r="8" fill="#00ff41" />
+    <text x="-10" y="5" font-family="monospace" font-size="11" fill="#00ff41">FOCAL</text>
+    <text x="-10" y="17" font-family="monospace" font-size="11" fill="#00ff41">POINT</text>
+  </g>
+  
+  <!-- Weather mode legend -->
+  <g id="legend" transform="translate(20, 20)">
+    <rect width="320" height="200" rx="8" ry="8" fill="url(#terminalGrad)" stroke="#3a4a6a" stroke-width="1"/>
+    <text x="20" y="35" font-family="sans-serif" font-size="16" fill="#88aaff" font-weight="bold">Weather Modes</text>
+    
+    <g font-family="sans-serif" font-size="13" fill="#cccccc">
+      <text x="35" y="65">☀️ Sunny</text>
+      <text x="35" y="85">🌙 Moonlit</text>
+      <text x="35" y="105">⛈️ Stormy</text>
+      <text x="35" y="125">🌧️ Rainy</text>
+      <text x="35" y="145">🌈 Rainbow</text>
+      <text x="35" y="165">🌤️ Partly Cloudy</text>
+    </g>
+  </g>
+  
+  <!-- Attribution -->
+  <text x="20" y="610" font-family="monospace" font-size="11" fill="#666666" opacity="0.7">
+    terminal-weather · TUI project · GitHub
+  </text>
+</svg>
